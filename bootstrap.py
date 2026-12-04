@@ -11,9 +11,9 @@ USER, PASS = "admin", "admin"          # first-boot login; change it later in th
 RESELLER_USER, RESELLER_PASS, RESELLER_GB = "reseller", "reseller", 50
 CORE_NAME, NODE_NAME = "JinX-Core", "JinX-Core"
 # group names (old names are renamed in place, users and templates stay attached)
-PRO_GROUP, STD_GROUP, IP_GROUP = "♛ JinX Royal", "◆ JinX Prime", "◈ JinX Phantom"
-OLD_NAMES = {"pro": ("جینکس پرو",), "std": ("𝗝𝗶𝗻𝗫", "jinx-all"), "ip": ()}
-TITLE = (os.getenv("CONFIG_TITLE") or "جینکس | 𝐒𝐮𝐩𝐞𝐫 𝐉𝐢𝐧𝐗").strip()   # shown after every config name
+PRO_GROUP, STD_GROUP, IP_GROUP = "♛ Mammad213 Royal", "◆ Mammad213 Prime", "◈ Mammad213 Phantom"
+OLD_NAMES = {"pro": ("جینکس پرو", "♛ JinX Royal"), "std": ("𝗝𝗶𝗻𝗫", "jinx-all", "◆ JinX Prime"), "ip": ("◈ JinX Phantom",)}
+TITLE = (os.getenv("CONFIG_TITLE") or "Mammad213").strip()   # shown after every config name
 GB = 1024 ** 3
 DAY = 86400
 
@@ -372,7 +372,7 @@ def ensure_groups():
             "std": (STD_GROUP, [i[0] for i in INBOUNDS if i[7] == "std"])}
     groups = as_list(must("GET", "/api/groups"), "groups")
     by_name = {g.get("name"): g for g in groups}
-    if IP_GROUP in by_name or clean_ip_on():
+    if IP_GROUP in by_name or any(o in by_name for o in OLD_NAMES["ip"]) or clean_ip_on():
         want["ip"] = (IP_GROUP, [i[0] for i in IP_INBOUNDS])
     ids = {}
     for key, (name, tags) in want.items():

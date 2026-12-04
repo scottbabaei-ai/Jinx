@@ -552,8 +552,8 @@ def build_sub(token, ua=""):
         out = links
     keep = {k: v for k, v in hdr.items() if k.lower() in ("subscription-userinfo", "profile-update-interval", "profile-title",
                                                           "support-url", "profile-web-page-url", "announce")}
-    if "profile-title" not in {k.lower() for k in keep}: keep["profile-title"] = "base64:" + base64.b64encode("Super JinX · IP".encode()).decode()
+    if "profile-title" not in {k.lower() for k in keep}: keep["profile-title"] = "base64:" + base64.b64encode("Mammad213 · IP".encode()).decode()
     keep["Content-Type"] = "text/plain; charset=utf-8"
     keep["Cache-Control"] = "no-store"
-    keep["Content-Disposition"] = 'attachment; filename="jinx-ip"'
+    keep["Content-Disposition"] = 'attachment; filename="mammad213-ip"'
     return 200, keep, base64.b64encode("\n".join(out).encode())

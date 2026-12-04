@@ -1,4 +1,4 @@
-/* PasarGuard dashboard add-on (Super JinX build)
+/* PasarGuard dashboard add-on (Mammad213 build)
    Looks and behaves like a built-in part of the panel: uses only the panel's own theme tokens,
    follows light/dark, the selected accent color and the panel language.
    1) Sidebar shows only: Dashboard, Users, API Keys, Templates, Bulk Actions, Settings, Support
@@ -566,7 +566,7 @@
       if (!m || !m.count) { igp.style.display = "none"; ipl2.appendChild(el("div", "em", T("ipEmpty"))); ic2.style.display = irt.style.display = "none"; ipm.textContent = ""; return; }
       if (m.share != null) ish.checked = !!m.share;
       if (m.per) ipr2.value = String(m.per);
-      igp.style.display = "flex"; q(".ign").textContent = T("ipGroup") + " ◈ JinX Phantom"; q(".igd").textContent = " " + T("ipGroupD");
+      igp.style.display = "flex"; q(".ign").textContent = T("ipGroup") + " ◈ Mammad213 Phantom"; q(".igd").textContent = " " + T("ipGroupD");
       var per = m.per || 2;
       m.ips.forEach(function (x, i) { ipl2.appendChild(ipRow(x, { rm: true, spare: i >= per, state: i < per ? T("ipUse") + " · IP" + num(i + 1) : T("ipSpare") })); });
       var x0 = m.ips[0], smp = (IPX.sample || "Pro"), ttl = IPX.title || "";
